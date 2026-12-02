@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AdShower</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font: 15px/1.5 system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+      h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 32px; }
+      .help { color: #666; font-size: 13px; margin: 4px 0 10px; }
+      ul { list-style: none; padding: 0; margin: 0; }
+      li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #8884; }
+      .host { font-weight: 600; word-break: break-all; }
+      textarea { width: 100%; box-sizing: border-box; min-height: 220px; font: 13px/1.4 ui-monospace, monospace; padding: 8px; }
+      button, label.btn { font-size: 14px; padding: 6px 12px; cursor: pointer; margin: 8px 8px 0 0; display: inline-block; border: 1px solid #8886; border-radius: 6px; background: transparent; color: inherit; }
+      #status { white-space: pre-wrap; margin-top: 10px; min-height: 1.4em; }
+      #status.err { color: #d93025; }
+      input[type=file] { display: none; }
+      @media (prefers-color-scheme: dark) { .help { color: #aaa; } #status.err { color: #f28b82; } }
+    </style>
+  </head>
+  <body>
+    <h1>🚿 <span data-i18n="extName"></span></h1>
+
+    <h2 data-i18n="optSitesTitle"></h2>
+    <p class="help" data-i18n="optSitesHelp"></p>
+    <ul id="sites"></ul>
+    <p id="noSites" class="help" data-i18n="optNoSites" hidden></p>
+
+    <h2 data-i18n="optFiltersTitle"></h2>
+    <p class="help" data-i18n="optFiltersHelp"></p>
+    <textarea id="filters" spellcheck="false" aria-labelledby="filtersLabel"></textarea>
+    <div>
+      <button id="save" data-i18n="optSave"></button>
+      <button id="export" data-i18n="optExport"></button>
+      <label class="btn"><span data-i18n="optImport"></span><input type="file" id="import" accept=".txt,text/plain" /></label>
+    </div>
+    <p id="status" role="status"></p>
+    <script src="options.js"></script>
+  </body>
+</html>

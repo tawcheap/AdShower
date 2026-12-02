@@ -1,0 +1,10 @@
+{
+  "ads": [
+    "#textads"
+  ],
+  "hidden": [
+    "#h",
+    "#p"
+  ],
+  "min_ads": 1
+}

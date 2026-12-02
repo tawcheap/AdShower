@@ -1,0 +1,14 @@
+{
+  "ads": [
+    "iframe[width='728']",
+    "iframe[width='300']",
+    "iframe[width='160']"
+  ],
+  "hidden": [
+    "#t",
+    "#post1",
+    "#notice",
+    "#topbar"
+  ],
+  "min_ads": 3
+}

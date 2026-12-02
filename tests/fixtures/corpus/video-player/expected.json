@@ -1,0 +1,11 @@
+{
+  "ads": [
+    "#vads"
+  ],
+  "hidden": [
+    "#vt",
+    "#controls",
+    "#recs"
+  ],
+  "min_ads": 1
+}

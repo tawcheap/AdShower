@@ -1,0 +1,9 @@
+<!doctype html><body><h1>Churn</h1><div id="big"></div>
+<div class="ads" id="realad" style="background:#cfc;padding:10px">REAL AD</div>
+<script>
+const big=document.getElementById('big');const f=document.createDocumentFragment();
+for(let i=0;i<4000;i++){const s=document.createElement('section');s.className='row a';s.innerHTML='<p>row '+i+'</p><span>x</span><i>y</i>';f.appendChild(s);}
+big.appendChild(f);
+const novel=location.search.includes('novel');let k=0;const rows=big.children;
+setInterval(()=>{for(let j=0;j<150;j++){const r=rows[(Math.random()*rows.length)|0];r.className=novel?('row k'+(k++)):(r.className==='row a'?'row b':'row a');}},100);
+</script></body>

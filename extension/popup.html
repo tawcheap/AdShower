@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body { font-family: sans-serif; width: 270px; padding: 14px; margin: 0; }
+      h1 { font-size: 18px; margin: 0 0 2px; text-align: center; }
+      .sub { font-size: 12px; color: #555; text-align: center; margin: 0 0 10px; }
+      #host { font-weight: bold; word-break: break-all; text-align: center; margin: 0 0 8px; font-size: 13px; }
+      [hidden] { display: none !important; }
+      label { display: block; font-size: 14px; margin: 6px 0; cursor: pointer; }
+      .main { font-size: 15px; font-weight: bold; }
+      hr { border: 0; border-top: 1px solid #ddd; margin: 10px 0; }
+      button { width: 100%; margin: 3px 0; padding: 6px; font-size: 13px; cursor: pointer; }
+      button:disabled { cursor: default; }
+      .small { font-size: 11px; color: #666; margin: 6px 0 0; }
+      #note { font-size: 12px; color: #a33; text-align: center; min-height: 0; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #202124; color: #e8eaed; }
+        .sub, .small { color: #aaa; }
+        hr { border-top-color: #444; }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🚿 <span data-i18n="extName"></span></h1>
+    <p class="sub" data-i18n="tagline"></p>
+    <p id="note"></p>
+    <div id="panel">
+      <p id="host"></p>
+      <label class="main"><input type="checkbox" id="toggle" /> <span data-i18n="toggleSite"></span></label>
+      <label id="subRow" hidden><input type="checkbox" id="sub" /> <span id="subText"></span></label>
+      <p class="small" id="coverNote" hidden></p>
+      <label><input type="checkbox" id="gallery" /> <span data-i18n="optGallery"></span></label>
+      <label><input type="checkbox" id="easylist" /> <span data-i18n="optEasylist"></span></label>
+      <hr />
+      <button id="pickAd" data-i18n="pickAd"></button>
+      <button id="pickNot" data-i18n="pickNotAd"></button>
+      <button id="pickWhy" data-i18n="pickWhy"></button>
+      <button id="reset" data-i18n="resetPicks"></button>
+      <p class="small" id="needOn" data-i18n="needOn" hidden></p>
+      <hr />
+      <button id="copyDiag" data-i18n="copyDiag"></button>
+      <button id="update" data-i18n="updateNow"></button>
+      <p class="small" id="listInfo"></p>
+      <button id="openOptions" data-i18n="openOptions"></button>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

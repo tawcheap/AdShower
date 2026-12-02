@@ -1,0 +1,7 @@
+<!doctype html><body><h1 id="h">t</h1><p id="plain">plain text</p><x-late id="host"></x-late>
+<script>
+setTimeout(()=>{
+  class XLate extends HTMLElement{connectedCallback(){const s=this.attachShadow({mode:'open'});s.innerHTML='<div id="s_text">shadow text</div><div class="ads" id="s_ad" style="background:#fbb;padding:10px">SHADOW AD</div>';}}
+  customElements.define('x-late',XLate);
+},2500);
+</script></body>

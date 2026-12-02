@@ -1,0 +1,12 @@
+{
+  "ads": [
+    "#taboola-below-article-thumbnails",
+    ".OUTBRAIN"
+  ],
+  "hidden": [
+    "#title",
+    "#post",
+    "#comments"
+  ],
+  "min_ads": 2
+}

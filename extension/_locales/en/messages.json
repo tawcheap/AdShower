@@ -1,0 +1,275 @@
+{
+  "extName": {
+    "message": "AdShower",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "The opposite of an ad blocker. When switched on for a site, the page shows only its ads.",
+    "description": "Extension description (Web Store, chrome://extensions)"
+  },
+  "actionTitle": {
+    "message": "AdShower",
+    "description": "Tooltip of the toolbar button"
+  },
+  "tagline": {
+    "message": "Show only ads. Nothing else.",
+    "description": "Popup subtitle"
+  },
+  "toggleSite": {
+    "message": "Shower this site",
+    "description": "Main switch in the popup"
+  },
+  "subToggle": {
+    "message": "Include subdomains (*.$host$)",
+    "description": "Popup checkbox: also switch on every subdomain of this site",
+    "placeholders": { "host": { "content": "$1", "example": "example.com" } }
+  },
+  "subCovered": {
+    "message": "Already on through $host$ (and its subdomains). Change it there.",
+    "description": "Popup note when a parent site covers this subdomain",
+    "placeholders": { "host": { "content": "$1", "example": "example.com" } }
+  },
+  "optGallery": {
+    "message": "Gallery mode (ads in one grid)",
+    "description": "Popup option"
+  },
+  "optEasylist": {
+    "message": "Use EasyList filters",
+    "description": "Popup option"
+  },
+  "pickAd": {
+    "message": "🎯 Mark a missed ad",
+    "description": "Popup button"
+  },
+  "pickNotAd": {
+    "message": "🙅 This isn't an ad",
+    "description": "Popup button"
+  },
+  "resetPicks": {
+    "message": "Reset my picks for this site",
+    "description": "Popup button"
+  },
+  "picksCleared": {
+    "message": "Picks cleared ✓",
+    "description": "Popup button after reset"
+  },
+  "updateNow": {
+    "message": "Update EasyList now",
+    "description": "Popup button"
+  },
+  "updating": {
+    "message": "Updating...",
+    "description": "Popup button while downloading"
+  },
+  "updated": {
+    "message": "Updated ✓",
+    "description": "Popup button after a successful update"
+  },
+  "updateFailed": {
+    "message": "Update failed (offline?)",
+    "description": "Popup button after a failed update"
+  },
+  "listInfo": {
+    "message": "$RULES$ EasyList rules, updated $DATE$",
+    "description": "Popup status line",
+    "placeholders": {
+      "rules": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "listNone": {
+    "message": "EasyList not downloaded yet (using the built-in list).",
+    "description": "Popup status line"
+  },
+  "cannotRun": {
+    "message": "AdShower can't run on this page.",
+    "description": "Popup, on chrome:// pages, the Web Store, etc."
+  },
+  "cannotReadTab": {
+    "message": "AdShower can't see this page. On a normal website, close this popup and click the AdShower icon again. Browser pages (chrome://…) can't run extensions.",
+    "description": "Popup, when the browser did not tell it the tab's address"
+  },
+  "pickerFailed": {
+    "message": "Couldn't start the picker on this page. Try reloading it.",
+    "description": "Popup error"
+  },
+  "needOn": {
+    "message": "Switch this site on first, then you can mark ads.",
+    "description": "Popup hint beside disabled picker buttons"
+  },
+  "permDenied": {
+    "message": "AdShower needs your permission to work on this site.",
+    "description": "Popup, when the permission prompt was declined"
+  },
+  "noAds": {
+    "message": "🚿 No ads found on this page. Boring site.",
+    "description": "Shown on a page where no ads were found"
+  },
+  "pickBarAd": {
+    "message": "Click the missed ad",
+    "description": "Picker instruction bar"
+  },
+  "pickBarNotAd": {
+    "message": "Click the thing that is NOT an ad",
+    "description": "Picker instruction bar"
+  },
+  "pickBarKeys": {
+    "message": "(↑ bigger, ↓ smaller, Esc cancels)",
+    "description": "Picker instruction bar, keyboard hints"
+  },
+  "pickWhy": {
+    "message": "💡 Why is this shown?",
+    "description": "Popup button: explain why an element is visible"
+  },
+  "pickBarWhy": {
+    "message": "Click anything that is shown, to see why",
+    "description": "Picker instruction bar (why mode)"
+  },
+  "copyDiag": {
+    "message": "Copy diagnostics",
+    "description": "Popup button: copy a report to paste into an issue"
+  },
+  "diagCopied": {
+    "message": "Copied. Paste it into your bug report.",
+    "description": "Popup, after copying diagnostics"
+  },
+  "diagFailed": {
+    "message": "Could not read this page (is the site switched on?).",
+    "description": "Popup, diagnostics failed"
+  },
+  "whyRule": {
+    "message": "Rule:",
+    "description": "Why panel, label before the matching rule"
+  },
+  "whyPart": {
+    "message": "(You pointed at a part of a larger ad.)",
+    "description": "Why panel"
+  },
+  "whyCopy": {
+    "message": "Copy",
+    "description": "Why panel button"
+  },
+  "whyClose": {
+    "message": "Close",
+    "description": "Why panel button"
+  },
+  "why_pick": {
+    "message": "Shown because you marked it as an ad.",
+    "description": "Why panel"
+  },
+  "why_site": {
+    "message": "Shown by an EasyList rule written for this site.",
+    "description": "Why panel"
+  },
+  "why_network": {
+    "message": "Shown because it is an ad network's own markup.",
+    "description": "Why panel"
+  },
+  "why_guess": {
+    "message": "Shown by a guess from its class or id name (it also passed the checks that it is not page content).",
+    "description": "Why panel"
+  },
+  "why_easylist": {
+    "message": "Shown by a general EasyList rule.",
+    "description": "Why panel"
+  },
+  "why_size": {
+    "message": "Shown because it is an embed with a standard ad size.",
+    "description": "Why panel"
+  },
+  "why_label": {
+    "message": "Shown because it sits under a 'Sponsored' / 'Advertisement' label.",
+    "description": "Why panel"
+  },
+  "why_heuristic": {
+    "message": "Shown by an AdShower heuristic.",
+    "description": "Why panel"
+  },
+  "why_path": {
+    "message": "Visible only because it contains an ad (it is not an ad itself).",
+    "description": "Why panel"
+  },
+  "why_none": {
+    "message": "Not shown as an ad.",
+    "description": "Why panel"
+  },
+  "optSitesTitle": {
+    "message": "Sites that are switched on",
+    "description": "Options page heading"
+  },
+  "optSitesHelp": {
+    "message": "AdShower only runs on these. Switching one off also gives its access back.",
+    "description": "Options page help"
+  },
+  "optNoSites": {
+    "message": "No sites are switched on. Open a page, click the AdShower icon and tick “Shower this site”.",
+    "description": "Options page, empty list"
+  },
+  "optSwitchOff": {
+    "message": "Switch off",
+    "description": "Options page button"
+  },
+  "optFiltersTitle": {
+    "message": "My filters",
+    "description": "Options page heading"
+  },
+  "optFiltersHelp": {
+    "message": "One rule per line. site##selector shows that element as an ad. site#@#selector says it is NOT an ad. A site also covers its subdomains. Use commas for several sites (a.com,b.com##…) and ~ to leave one out (a.com,~www.a.com##…, or ~a.com##… for everywhere except a.com). Lines starting with ! are comments. Your picks from the popup appear here too.",
+    "description": "Options page help"
+  },
+  "optSave": {
+    "message": "Save",
+    "description": "Options page button"
+  },
+  "optExport": {
+    "message": "Export",
+    "description": "Options page button"
+  },
+  "optImport": {
+    "message": "Import…",
+    "description": "Options page button"
+  },
+  "optSaved": {
+    "message": "Saved.",
+    "description": "Options page status"
+  },
+  "optImported": {
+    "message": "Added $1 line(s) to the editor. Press Save to keep them.",
+    "description": "Options page status",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optErrSyntax": {
+    "message": "Line $1: not a rule. Use site##selector or site#@#selector.",
+    "description": "Options page error",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optErrSelector": {
+    "message": "Line $1: the selector is not valid.",
+    "description": "Options page error",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "optNothingSaved": {
+    "message": "Nothing was saved. Fix these lines and press Save again.",
+    "description": "Options page error"
+  },
+  "openOptions": {
+    "message": "Sites and my filters…",
+    "description": "Popup button: open the options page"
+  }
+}

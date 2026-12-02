@@ -1,0 +1,17 @@
+{
+  "ads": [
+    "#div-gpt-ad-leaderboard",
+    "ins.adsbygoogle",
+    "#div-gpt-ad-sidebar"
+  ],
+  "hidden": [
+    "#headline",
+    "#lede",
+    "#newsletter",
+    "#sidebar h2",
+    "#footer",
+    "#traps",
+    ".main-nav"
+  ],
+  "min_ads": 3
+}

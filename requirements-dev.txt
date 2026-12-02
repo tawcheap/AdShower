@@ -1,0 +1,2 @@
+# Test dependencies, pinned so a new Playwright cannot silently change results.
+playwright==1.63.0

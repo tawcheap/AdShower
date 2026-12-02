@@ -1,0 +1,8 @@
+<!doctype html><body class="b"><h1>Big page with links</h1><div id="big"></div>
+<div class="ads" id="realad" style="background:#cfc;padding:10px">REAL AD</div>
+<script>
+const big=document.getElementById('big');const f=document.createDocumentFragment();
+for(let i=0;i<6000;i++){const d=document.createElement('div');d.className='row r'+(i%50);d.setAttribute('data-row',i);
+d.innerHTML='<a href="/item/'+i+'" data-x="'+(i%7)+'" title="t'+i+'">link</a><span class="a">x</span><i class="c'+(i%9)+'">z</i>';f.appendChild(d);}
+big.appendChild(f);
+</script></body>

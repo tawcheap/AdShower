@@ -1,0 +1,8 @@
+<!doctype html><body class="b"><h1>Big page</h1><div id="big"></div>
+<div class="ads" id="realad" style="background:#cfc;padding:10px">REAL AD</div>
+<script>
+const big=document.getElementById('big');const f=document.createDocumentFragment();
+for(let i=0;i<8000;i++){const d=document.createElement('div');d.className='row r'+(i%50);d.innerHTML='<span class="a">x</span><b>y</b><i class="c'+(i%9)+'">z</i>';f.appendChild(d);}
+big.appendChild(f);
+let n=0;const t=setInterval(()=>{document.body.classList.toggle('sticky');document.documentElement.classList.toggle('scroll-lock');if(++n>=50)clearInterval(t);},100);
+</script></body>

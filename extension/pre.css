@@ -1,0 +1,12 @@
+/* Registered by the background worker ONLY for sites where AdShower is on.
+   Hides the page before the first paint, so there is no flash of the normal page.
+   content.js adds the adshower-ready class as soon as it has taken over.
+   The animation is a failsafe: if the content script never runs, the page
+   is revealed after 2 seconds. */
+html:not(.adshower-ready) body {
+  visibility: hidden;
+  animation: adshower-failsafe 0s linear 2s forwards;
+}
+@keyframes adshower-failsafe {
+  to { visibility: visible; }
+}

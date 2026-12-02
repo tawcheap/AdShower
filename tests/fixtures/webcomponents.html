@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Regression page for the release blocker: web components that attach a shadow root in their
+     constructor. AdShower must never change what the browser does with these elements. -->
+<body>
+<h1 id="h">Web components</h1>
+<p id="plain">plain page text</p>
+
+<!-- Variant 0: class defined BEFORE the element is parsed, so the parser constructs it
+     synchronously. A constructor result that has attributes makes the browser reject it. -->
+<script>
+class XEarly extends HTMLElement {
+  constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<span>early</span>'; }
+}
+customElements.define('x-early', XEarly);
+window.__XEarly = XEarly;
+</script>
+<x-early id="xe"></x-early>
+
+<!-- Variant 1: parser-created element, upgraded; shadow root attached in the CONSTRUCTOR -->
+<x-ctor id="xc"></x-ctor>
+
+<div id="slot-conn"></div>
+<div id="slot-closed"></div>
+
+<script>
+const R = (window.__r = {});
+const ad = (id, label) => `<div id="${id}_text">${label} text</div><div class="ads" id="${id}_ad" style="background:#fbb;padding:10px">${label} AD</div>`;
+
+class XCtor extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML = ad('c', 'ctor');
+  }
+}
+customElements.define('x-ctor', XCtor);
+R.XCtor = XCtor;
+
+// Variant 2: document.createElement of the same class must not throw
+try {
+  const e = document.createElement('x-ctor');
+  R.createOk = e instanceof XCtor && !!e.shadowRoot;
+  R.createAttrs = e.attributes.length;
+} catch (err) {
+  R.createErr = String(err && err.message || err);
+}
+
+// Variant 3: shadow root attached in connectedCallback, 800 ms later
+class XConn extends HTMLElement {
+  connectedCallback() { this.attachShadow({ mode: 'open' }).innerHTML = ad('n', 'conn'); }
+}
+customElements.define('x-conn', XConn);
+setTimeout(() => document.getElementById('slot-conn').appendChild(document.createElement('x-conn')), 800);
+
+// Variant 4: plain div, CLOSED shadow root attached while the div is not in the page yet,
+// inserted 1.2 s later; the page keeps the only reference to the root
+setTimeout(() => {
+  const host = document.createElement('div');
+  host.id = 'closedhost';
+  R.closedRoot = host.attachShadow({ mode: 'closed' });
+  R.closedRoot.innerHTML = ad('k', 'closed');
+  document.getElementById('slot-closed').appendChild(host);
+}, 1200);
+
+// Variant 5: constructor attaches, then the page REPLACES the shadow content later
+// (innerHTML wipes everything inside the root, including any <style> a script put there)
+class XWipe extends HTMLElement {
+  constructor() { super(); R.wipeRoot = this.attachShadow({ mode: 'open' }); R.wipeRoot.innerHTML = '<div>first</div>'; }
+}
+customElements.define('x-wipe', XWipe);
+document.body.appendChild(document.createElement('x-wipe'));
+setTimeout(() => { R.wipeRoot.innerHTML = ad('w', 'wipe'); }, 1500);
+</script>
+</body>

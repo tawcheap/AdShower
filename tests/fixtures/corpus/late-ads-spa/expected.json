@@ -1,0 +1,12 @@
+{
+  "ads": [
+    "#div-gpt-ad-late",
+    "#late2"
+  ],
+  "hidden": [
+    "#appt",
+    "#appp"
+  ],
+  "min_ads": 2,
+  "wait_ms": 4200
+}
